@@ -45,7 +45,8 @@ IMG_0003.jpg: person(0.91), fox(0.88)
 
 ## Setup (VS Code)
 1. Install Python 3.9+ and VS Code (with the *Python* extension).
-2. Unzip, then **File -> Open Folder** -> `camera-trap-species-detection`.
+2. Clone or unzip the project, then **File -> Open Folder** and select the folder that
+   directly contains `requirements.txt` (not its parent).
 3. Open the terminal (Ctrl+`) and run:
 
 **Windows**
@@ -73,6 +74,9 @@ streamlit run app/streamlit_app.py
 Or use the **Run and Debug** panel (F5) - launch configs are included.
 Outputs: `models/best.pt`, `outputs/training_curves.png`, `outputs/confusion_matrix.png`, `outputs/metrics.json`.
 
+> The demo images are synthetic shapes, only for checking that the pipeline runs.
+> Do not use demo numbers as results.
+
 ## Using real data
 Put images in `data/raw/<species_name>/`, e.g. `data/raw/leopard/…`, `data/raw/empty/…`, then:
 ```bash
@@ -94,44 +98,47 @@ Edit `config.yaml` or override from CLI: `--arch mobilenet_v3_small --epochs 15 
 
 ## Detect animals, people & vehicles + name the species
 ```bash
-pip install -r requirements-optional.txt          # installs sparrow-engine
-python -m src.detect --input path/to/images       # MegaDetector v6 + your classifier
+pip install -r requirements-optional.txt                # installs sparrow-engine
+python -m src.detect --input path/to/images             # MegaDetector v6 + your classifier
 python -m src.detect --input photo.jpg --backend yolo   # fallback without Sparrow Engine
 ```
 Sparrow Engine reads models from `~/.sparrow-engine/models` - download the MegaDetector
 model from the Sparrow Model Zoo (see the [project catalogue](https://microsoft.github.io/Biodiversity/ecosystem/)).
 If you haven't trained a classifier yet, animals are labelled `animal` only.
 
-Credits: detection models by the Microsoft AI for Good Lab ([Biodiversity hub](https://github.com/microsoft/Biodiversity)).
-If you use MegaDetector, cite Beery, Morris, Yang 2019, *Efficient Pipeline for Camera Trap Image Review* (arXiv:1907.06772).
-
 ## Run tests
 ```bash
 pytest -q
 ```
 
-## Push to GitHub
-```bash
-git init
-git add .
-git commit -m "Initial commit: camera-trap species detection"
-git branch -M main
-git remote add origin https://github.com/<your-username>/camera-trap-species-detection.git
-git push -u origin main
-```
-(Create the empty repo on github.com first. Data and model weights are git-ignored.)
-
 ## Results
-Fill in after training on your real dataset:
+Replace the `TBD` values after training on your real dataset (`outputs/metrics.json`).
 
-| Model | Test accuracy | Macro-F1 |
-|-------|---------------|----------|
-| ResNet18 | _TBD_ | _TBD_ |
+| Model | Dataset | Test accuracy | Macro-F1 |
+|-------|---------|---------------|----------|
+| ResNet18 (pretrained) | _TBD_ | _TBD_ | _TBD_ |
+
+<!-- After training on real data, run:
+     git add -f outputs/confusion_matrix.png outputs/training_curves.png
+   then uncomment these lines:
+![Training curves](outputs/training_curves.png)
+![Confusion matrix](outputs/confusion_matrix.png)
+-->
+
+## Limitations
+- The classifier only recognises the species it was trained on; any other animal is forced into the closest known class (a zebra photo scored as "deer" with the demo model). The "uncertain" threshold helps but does not eliminate this.
+- A random image split can leak near-duplicate frames from the same camera sequence into train and test, inflating accuracy.
+- Accuracy drops on night/IR images and partially visible animals unless the training data covers them.
+- Predictions should be reviewed by a human before informing conservation decisions.
 
 ## Future work
-- Location-aware splits to test generalisation to unseen cameras
-- Fine-tune with [MegaDetector-Classifier](https://github.com/microsoft/MegaDetector-Classifier); location-aware splits
+- Location-aware train/test splits to test generalisation to unseen cameras
+- Fine-tune with [MegaDetector-Classifier](https://github.com/microsoft/MegaDetector-Classifier)
 - Grad-CAM explainability, model export (ONNX) for edge devices
+
+## Acknowledgements
+Detection models by the Microsoft AI for Good Lab ([Biodiversity hub](https://github.com/microsoft/Biodiversity)).
+If you use MegaDetector, cite Beery, Morris, Yang 2019, *Efficient Pipeline for Camera Trap Image Review* (arXiv:1907.06772).
 
 ## License
 MIT

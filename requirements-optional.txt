@@ -1,0 +1,3 @@
+# Detection backends for src/detect.py (install ONE or both)
+sparrow-engine>=0.1.28      # MegaDetector v6 via Microsoft's Sparrow Engine (recommended)
+# ultralytics>=8.1          # fallback: generic COCO YOLOv8 detector (animals only)

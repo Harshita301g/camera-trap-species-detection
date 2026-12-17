@@ -1,0 +1,15 @@
+data_dir: data/raw          # layout: data/raw/<species_name>/*.jpg
+output_dir: outputs
+model_path: models/best.pt
+arch: resnet18              # resnet18 | mobilenet_v3_small | efficientnet_b0
+pretrained: true            # ImageNet weights (needs internet on first run)
+img_size: 224
+batch_size: 32
+epochs: 8
+lr: 0.001
+weight_decay: 0.0001
+val_frac: 0.15
+test_frac: 0.15
+num_workers: 0              # keep 0 on Windows; raise on Linux/macOS
+seed: 42
+conf_threshold: 0.5         # below this, prediction is reported as "uncertain"

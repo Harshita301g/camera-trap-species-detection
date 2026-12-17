@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "1. Make demo data", "type": "debugpy", "request": "launch",
+      "program": "${workspaceFolder}/scripts/make_demo_data.py", "console": "integratedTerminal" },
+    { "name": "2. Train (demo, no pretrained)", "type": "debugpy", "request": "launch",
+      "module": "src.train", "args": ["--epochs", "5", "--no-pretrained"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "3. Evaluate", "type": "debugpy", "request": "launch",
+      "module": "src.evaluate", "cwd": "${workspaceFolder}", "console": "integratedTerminal" },
+    { "name": "4. Predict folder", "type": "debugpy", "request": "launch",
+      "module": "src.predict", "args": ["--folder", "data/raw"],
+      "cwd": "${workspaceFolder}", "console": "integratedTerminal" }
+  ]
+}

@@ -1,5 +1,7 @@
 <div align="center">
 
+![Banner](docs/images/banner.png)
+
 # 🦌 Camera-Trap Species Detection
 
 **Open-source AI for wildlife monitoring and conservation.**
